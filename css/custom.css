@@ -44,8 +44,7 @@ code, pre, kbd, samp {
 
 #board,
 .container.nopadding-x-md > .container,
-.col-12.col-md-10.m-auto,
-.col-lg-8.nopadding-x-md {
+.col-12.col-md-10.m-auto {
   max-width: var(--content-width);
 }
 
@@ -207,8 +206,6 @@ main {
 
 /* ---------- Homepage list ---------- */
 #board:has(.index-card) {
-  background: var(--page-bg) !important;
-  box-shadow: none !important;
   padding: 1.5rem 0 0;
 }
 
@@ -216,15 +213,6 @@ main {
   max-width: none;
   padding-left: 0;
   padding-right: 0;
-}
-
-#board:has(.index-card) .col-md-10.m-auto {
-  flex: 0 0 100%;
-  max-width: var(--index-width);
-  margin-left: auto !important;
-  margin-right: auto !important;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
 }
 
 .index-card {
@@ -503,6 +491,7 @@ article.post-content {
   margin: clamp(2rem, 6vw, 3.5rem) auto 0;
 }
 
+/* The post also sets max-width and height inline for readers with older cached CSS. */
 #rising-waves > img {
   display: block;
   width: 100%;
@@ -706,17 +695,12 @@ footer {
 @media (max-width: 767.98px) {
   main {
     --reading-gutter: clamp(12px, 3.6vw, 16px);
-  }
-
-  .col-lg-8.nopadding-x-md {
-    max-width: 100% !important;
-    padding-inline: 0 !important;
+    --content-width: 100%;
+    --index-width: 100%;
   }
 
   #board-ctn,
-  #board-ctn > #board,
-  main > .container:has(.index-card),
-  #board:has(.index-card) {
+  main > .container:has(.index-card) {
     max-width: none;
   }
 
@@ -731,10 +715,6 @@ footer {
 
   #board:has(.index-card) > .container > .row {
     margin-inline: 0;
-  }
-
-  #board:has(.index-card) > .container .col-md-10.m-auto {
-    padding-inline: var(--reading-gutter);
   }
 
   .index-card .index-info {
@@ -755,17 +735,8 @@ footer {
     padding: 1rem 0 0.6rem;
   }
 
-  .index-info {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "date"
-      "title"
-      "excerpt";
-  }
-
   #board:has(.index-card) .col-md-10.m-auto {
-    padding-left: 1.25rem;
-    padding-right: 1.25rem;
+    padding-inline: var(--reading-gutter, 1.25rem);
   }
 
   .index-header {
@@ -774,10 +745,6 @@ footer {
 
   .index-btm {
     white-space: normal;
-  }
-
-  .col-lg-8.nopadding-x-md {
-    padding: 0 1.25rem;
   }
 
   .post-header .post-title {
