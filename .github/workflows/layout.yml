@@ -20,5 +20,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: node tools/posts.js
+      - run: npm run test:publication
+      - run: npm run build
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:layout

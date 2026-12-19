@@ -7,3 +7,5 @@ public/
 test-results/
 .deploy*/
 _multiconfig.yml
+/source/_drafts/
+/.claude/

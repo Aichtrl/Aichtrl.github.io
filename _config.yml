@@ -34,7 +34,7 @@ skip_render:
 
 # Writing
 new_post_name: :title.md # File name of new posts
-default_layout: post
+default_layout: draft
 titlecase: false # Transform title into titlecase
 external_link:
   enable: true # Open external links in new tab
@@ -95,12 +95,24 @@ pagination_dir: page
 ## include:/exclude: options only apply to the 'source/' folder
 include:
 exclude:
+  - fonts/aichtrl-signature.ttf
+  - fonts/aichtrl-signature-NOTICE.txt
+  - fonts/pacifico-OFL.txt
 ignore:
 
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
 theme: fluid
+
+# Keep draft previews on this machine unless explicitly overridden.
+server:
+  ip: 127.0.0.1
+
+# Fluid has no tag or category pages on this site.
+sitemap:
+  tags: false
+  categories: false
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
